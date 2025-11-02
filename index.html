@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI School Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-left">
+      <h1>AI School</h1>
+      <div class="sub">Hệ thống đánh giá học sinh — Rule-based AI (Local)</div>
+    </div>
+    <div id="top-right" class="top-right"></div>
+  </header>
+
+  <main class="container">
+
+    <!-- AUTH -->
+    <section id="auth" class="card auth-card">
+      <div class="auth-forms">
+        <div class="auth-col">
+          <h3>Đăng nhập</h3>
+          <input id="login-username" placeholder="Tên đăng nhập" />
+          <input id="login-password" type="password" placeholder="Mật khẩu" />
+          <button id="btn-login">Đăng nhập</button>
+          <div class="hint">Tài khoản mẫu: gvbm/gvcn/hs1 (mật khẩu: 123)</div>
+        </div>
+
+        <div class="auth-col">
+          <h3>Đăng ký</h3>
+          <select id="reg-role">
+            <option value="student">Học sinh</option>
+            <option value="teacher_subject">Giáo viên bộ môn</option>
+            <option value="teacher_homeroom">Giáo viên chủ nhiệm</option>
+          </select>
+          <input id="reg-fullname" placeholder="Họ và tên" />
+          <input id="reg-username" placeholder="Tên đăng ký" />
+          <input id="reg-password" type="password" placeholder="Mật khẩu" />
+          <button id="btn-register">Đăng ký</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- APP -->
+    <section id="app" class="hidden">
+      <div class="grid">
+
+        <!-- LEFT -->
+        <div class="left-col">
+
+          <div id="panel-add-student" class="card panel only-homeroom">
+            <h3>Thêm học sinh</h3>
+            <input id="name-input" placeholder="Tên học sinh" />
+            <input id="grades-input" placeholder="Điểm (vd: 7,8,9)" />
+            <input id="attendance-input" placeholder="Chuyên cần %" value="100" />
+            <input id="activities-input" placeholder="Hoạt động" value="0" />
+            <div class="row">
+              <button id="btn-add-student">Thêm</button>
+              <button id="btn-import-students">Import JSON</button>
+            </div>
+            <div class="muted">GVCN có quyền thêm học sinh.</div>
+          </div>
+
+          <div id="panel-edit-grades" class="card panel only-subject">
+            <h3>Sửa điểm</h3>
+            <input id="edit-student-name" placeholder="Tên học sinh" />
+            <input id="edit-grades" placeholder="Điểm mới (vd: 8,9)" />
+            <button id="btn-edit-grades">Cập nhật</button>
+          </div>
+
+          <div id="panel-eval" class="card panel only-teacher">
+            <h3>Viết nhận xét</h3>
+            <input id="eval-student-name" placeholder="Tên học sinh" />
+            <textarea id="eval-text" placeholder="Viết nhận xét..."></textarea>
+            <button id="btn-write-eval">Gửi nhận xét</button>
+          </div>
+
+          <div id="panel-ai-self" class="card panel only-student">
+            <h3>AI đánh giá tôi</h3>
+            <button id="btn-ai-self">Đánh giá ngay</button>
+            <div id="ai-result" class="ai-result"></div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="right-col">
+          <div class="card">
+            <h3>Danh sách học sinh</h3>
+            <div class="row" style="margin-bottom:10px;">
+              <button id="btn-select-all">Chọn tất cả</button>
+              <button id="btn-unselect-all">Bỏ chọn</button>
+              <button id="btn-debug-selected">Xem đã chọn</button>
+            </div>
+            <div id="list" class="list"></div>
+          </div>
+
+          <div class="card">
+            <h3>Thông tin / Trang cá nhân</h3>
+            <div id="profile"></div>
+          </div>
+
+          <div class="card">
+            <h3>Chat với Thầy Vui Tính</h3>
+            <div id="chat-body" class="chat-body"></div>
+            <div class="chat-input">
+              <input id="chat-input" placeholder="Gõ: 'gợi ý về Nguyễn Văn A' hoặc 'quét lớp'" />
+              <button id="btn-chat-send">Gửi</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <div>© AI School 2025</div>
+        <div class="foot-links">Local demo • Rule-based AI</div>
+      </footer>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

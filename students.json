@@ -1,0 +1,5 @@
+[
+  {"id":1,"name":"Nguyễn Văn A","grades":[8,7.5,9],"avg":8.17,"attendance":95,"activities":3,"history":[7.5,8,8.17]},
+  {"id":2,"name":"Trần Thị B","grades":[6,5.5,6.5],"avg":6.0,"attendance":78,"activities":1,"history":[6.5,6.2,6.0]},
+  {"id":3,"name":"Lê Văn C","grades":[9,9.5,10],"avg":9.5,"attendance":99,"activities":5,"history":[9.0,9.3,9.5]}
+]
